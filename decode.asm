@@ -13,9 +13,10 @@ section .text
         mov rbx, 0   ; recorre secuenciaImprmibleB
 	mov r8, 0    ; acumula 24 bits
 	mov r12, 0   ; cuenta de 0 a 3
+	mov r13, 0   ; recorre secuenciaBinariaB
 
     loop_ImprimibleB:
-	cmp bl, byte [largoSecuenciaB]
+	cmp bl, [largoSecuenciaB]
 	jae fin
 	mov al, [secuenciaImprmibleB + rbx]
 	mov rbp, 0 ; recorre TablaConversion
@@ -64,6 +65,20 @@ section .text
 
     cuarto_indice:
 	or r8, r9
+
+	; extraer bytes
+	mov r10, r8
+	shr r10, 16
+	mov [secuenciaBinariaB + r13], r10b
+
+	mov r10, r8
+	shr r10, 8
+	mov [secuenciaBinariaB + r13 + 1], r10b
+
+	mov r10, r8
+	mov [secuenciaBinariaB + r13 + 2], r10b
+
+	add r13, 3
 
 	mov r12, 0
 	mov r8, 0
