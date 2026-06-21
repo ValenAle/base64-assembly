@@ -1,8 +1,8 @@
 global main
 
 section .data
-    secuenciaImprmibleB db  "+PrT"
-    largoSecuenciaB         db      0x04 ; 4d
+    secuenciaImprmibleB db  "vhyAHZucgTUuznwTDciGQ8m4TuvUIyjU"
+    largoSecuenciaB         db      0x20 ; 32d
     TablaConversion         db      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 
 section .bss
