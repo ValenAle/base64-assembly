@@ -34,7 +34,6 @@ section .text
 
     encontrado:
 	mov r9, r15
-
 	cmp r12, 0
 	je primer_indice
 	cmp r12, 1
@@ -79,7 +78,6 @@ section .text
 	mov [secuenciaBinariaB + r13 + 2], r10
 
 	add r13, 3
-
 	mov r12, 0
 	mov r8, 0
 	jmp sumar_indice       
