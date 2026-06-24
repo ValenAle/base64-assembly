@@ -1,4 +1,4 @@
-
+; Integrantes: Gino Bonansea, Valentina Martel
 global	main
 
 section	.data
@@ -32,8 +32,136 @@ section	.bss
 section	.text
 
 main:
+codificacion:
+               ;rax->guarda la agrupacion de 3 bytes(secuencia de 24 bits)
+		mov rsi, 0
+		mov cl, [largoSecuenciaA]
+		mov rdx, 0 ; rdx -> ire copiando en su parte baja el caracter de la tabla correspondiente al numero
+		mov rdi, 0
+
+procesarSecuenciaBinaria:
+		cmp cl, 0
+		je decodificacion
+
+        mov rax, 0
+        mov al, [secuenciaBinariaA + rsi]
+        shl rax, 8
+        mov al, [secuenciaBinariaA + rsi + 1]
+        shl rax, 8
+        mov al, [secuenciaBinariaA + rsi + 2]
+
+		mov r8, rax ; r8-> primer grupo de 6 bits
+		shr r8, 18
+
+		mov r9, rax ; r9-> segundo grupo de 6 bits
+		shl r9, 46
+		shr r9, 58
+
+		mov r10, rax ; r10-> tercer grupo de 6 bits
+		shl r10, 52
+		shr r10, 58
+
+		mov r11, rax ; r11-> cuarto grupo de 6 bits
+		shl r11, 58
+		shr r11, 58
+
+		mov dl, [TablaConversion + r8]
+		mov [secuenciaImprimibleA + rdi], dl
+		inc rdi
+
+		mov dl, [TablaConversion + r9]
+		mov [secuenciaImprimibleA + rdi], dl
+		inc rdi
+		
+		mov dl, [TablaConversion + r10]
+		mov [secuenciaImprimibleA + rdi], dl
+		inc rdi
+
+		mov dl, [TablaConversion + r11]
+		mov [secuenciaImprimibleA + rdi], dl
+		inc rdi
+
+		add rsi, 3
+		sub cl, 3
+		jmp procesarSecuenciaBinaria
+
+decodificacion:
+        mov rbx, 0   
+	mov r8, 0    
+	mov r12, 0   
+	mov r13, 0   
+    
+    ; convertir caracteres
+    loop_ImprimibleB:
+	cmp rbx, [largoSecuenciaB]
+	jae fin
+	mov al, [secuenciaImprmibleB + rbx]
+	mov r15, 0 
+
+	loop_tablaConversion:
+		mov dl, [TablaConversion + r15]
+		cmp al, dl
+		je encontrado
+
+		inc r15
+		cmp r15, 64
+		jl loop_tablaConversion
+
+		jmp sumar_indice
+
+    encontrado:
+	mov r9, r15
+	cmp r12, 0
+	je primer_indice
+	cmp r12, 1
+	je segundo_indice
+	cmp r12, 2
+	je tercer_indice
+	cmp r12, 3
+	je cuarto_indice
+
+    ; agrupar 24 bits
+    primer_indice:
+	shl r9, 18
+	or r8, r9
+	inc r12
+	jmp sumar_indice
+
+    segundo_indice:
+	shl r9, 12
+	or r8, r9
+	inc r12
+	jmp sumar_indice
+
+    tercer_indice:
+	shl r9, 6
+	or r8, r9
+	inc r12
+	jmp sumar_indice
+
+    cuarto_indice:
+	or r8, r9
+	; extraer bytes
+	mov r10, r8
+	shr r10, 16
+	mov [secuenciaBinariaB + r13], r10
+
+	mov r10, r8
+	shr r10, 8
+	mov [secuenciaBinariaB + r13 + 1], r10
+
+	mov r10, r8
+	mov [secuenciaBinariaB + r13 + 2], r10
+
+	add r13, 3
+	mov r12, 0
+	mov r8, 0
+	jmp sumar_indice       
+	
+    sumar_indice:
+        inc rbx
+	jmp loop_ImprimibleB
 
 
-
-
-		ret
+fin:
+	ret
