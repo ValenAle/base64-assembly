@@ -33,8 +33,7 @@ section .text
 		jmp sumar_indice
 
     encontrado:
-        xor r9, r9
-	mov r9b, r15b
+	mov r9, r15
 
 	cmp r12, 0
 	je primer_indice
@@ -47,19 +46,19 @@ section .text
 
     ; agrupar 24 bits
     primer_indice:
-	shl r9d, 18
+	shl r9, 18
 	or r8, r9
 	inc r12
 	jmp sumar_indice
 
     segundo_indice:
-	shl r9d, 12
+	shl r9, 12
 	or r8, r9
 	inc r12
 	jmp sumar_indice
 
     tercer_indice:
-	shl r9d, 6
+	shl r9, 6
 	or r8, r9
 	inc r12
 	jmp sumar_indice
@@ -70,14 +69,14 @@ section .text
 	; extraer bytes
 	mov r10, r8
 	shr r10, 16
-	mov [secuenciaBinariaB + r13], r10b
+	mov [secuenciaBinariaB + r13], r10
 
 	mov r10, r8
 	shr r10, 8
-	mov [secuenciaBinariaB + r13 + 1], r10b
+	mov [secuenciaBinariaB + r13 + 1], r10
 
 	mov r10, r8
-	mov [secuenciaBinariaB + r13 + 2], r10b
+	mov [secuenciaBinariaB + r13 + 2], r10
 
 	add r13, 3
 
