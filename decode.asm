@@ -14,7 +14,8 @@ section .text
 	mov r8, 0    
 	mov r12, 0   
 	mov r13, 0   
-
+    
+    ; convertir caracteres
     loop_ImprimibleB:
 	cmp rbx, [largoSecuenciaB]
 	jae fin
