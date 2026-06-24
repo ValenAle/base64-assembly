@@ -10,16 +10,16 @@ section .bss
 
 section .text
     main:
-        mov rbx, 0   ; recorre secuenciaImprmibleB
-	mov r8, 0    ; acumula 24 bits
-	mov r12, 0   ; cuenta de 0 a 3
-	mov r13, 0   ; recorre secuenciaBinariaB
+        mov rbx, 0   
+	mov r8, 0    
+	mov r12, 0   
+	mov r13, 0   
 
     loop_ImprimibleB:
 	cmp rbx, [largoSecuenciaB]
 	jae fin
 	mov al, [secuenciaImprmibleB + rbx]
-	mov r15, 0 ; recorre TablaConversion
+	mov r15, 0 
 
 	loop_tablaConversion:
 		mov dl, [TablaConversion + r15]
