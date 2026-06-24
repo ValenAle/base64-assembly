@@ -16,7 +16,7 @@ section .text
 	mov r13, 0   ; recorre secuenciaBinariaB
 
     loop_ImprimibleB:
-	cmp bl, [largoSecuenciaB]
+	cmp rbx, [largoSecuenciaB]
 	jae fin
 	mov al, [secuenciaImprmibleB + rbx]
 	mov r15, 0 ; recorre TablaConversion
