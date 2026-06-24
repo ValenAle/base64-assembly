@@ -19,21 +19,22 @@ section .text
 	cmp bl, [largoSecuenciaB]
 	jae fin
 	mov al, [secuenciaImprmibleB + rbx]
-	mov rbp, 0 ; recorre TablaConversion
+	mov r15, 0 ; recorre TablaConversion
 
 	loop_tablaConversion:
-		mov dl, [TablaConversion + rbp]
+		mov dl, [TablaConversion + r15]
 		cmp al, dl
 		je encontrado
 
-		inc rbp
-		cmp rbp, 64
+		inc r15
+		cmp r15, 64
 		jl loop_tablaConversion
 
 		jmp sumar_indice
 
     encontrado:
-        movzx r9d, bpl
+        xor r9, r9
+	mov r9b, r15b
 
 	cmp r12, 0
 	je primer_indice
