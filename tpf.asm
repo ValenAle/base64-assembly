@@ -106,39 +106,39 @@ loopTablaConversion:
 		cmp r15, 64
 		jl loopTablaConversion
 
-	jmp sumar_indice
+	jmp sumarIndice
 
 encontrado:
 		mov r9, r15
 		cmp r12, 0
-		je primer_indice
+		je primerIndice
 		cmp r12, 1
-		je segundo_indice
+		je segundoIndice
 		cmp r12, 2
-		je tercer_indice
+		je tercerIndice
 		cmp r12, 3
-		je cuarto_indice
+		je cuartoIndice
 
 ; agrupar 24 bits
-primer_indice:
+primerIndice:
 		shl r9, 18
 		or r8, r9
 		inc r12
-		jmp sumar_indice
+		jmp sumarIndice
 
-segundo_indice:
+segundoIndice:
 		shl r9, 12
 		or r8, r9
 		inc r12
-		jmp sumar_indice
+		jmp sumarIndice
 
-tercer_indice:
+tercerIndice:
 		shl r9, 6
 		or r8, r9
 		inc r12
-		jmp sumar_indice
+		jmp sumarIndice
 
-cuarto_indice:
+cuartoIndice:
 		or r8, r9
 		; extraer bytes
 		mov r10, r8
@@ -155,9 +155,9 @@ cuarto_indice:
 		add r13, 3
 		mov r12, 0
 		mov r8, 0
-		jmp sumar_indice       
+		jmp sumarIndice       
 	
-sumar_indice:
+sumarIndice:
     	inc rbx
 		jmp loopImprimibleB
 
