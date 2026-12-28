@@ -39,7 +39,7 @@ gcc -no-pie tpf.o -o base64_codec
 ./base64_codec
 ```
 
-## 👥 Trabajo en equipo
+## Trabajo en equipo
 
 Proyecto desarrollado en equipo de 2 personas utilizando Git para el control de versiones y división de tareas.
 * **Mi aporte:** Implementación de la rutina de decodificación en Intel x86_64, manipulación de bits para el mapeo con la tabla Base64 y validación de resultados en memoria.
