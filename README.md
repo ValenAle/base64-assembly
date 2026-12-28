@@ -1,4 +1,4 @@
-# ⚙️ Base64 Codec (Intel x86_64 Assembly)
+# Base64 Codec (Intel x86_64 Assembly)
 
 Codificador y decodificador **Base64** implementado en **Assembler Intel x86_64**. El programa procesa secuencias binarias y cadenas de caracteres imprimibles directamente en memoria, aplicando operaciones a nivel de bits y mapeo por tabla de índices.
 
